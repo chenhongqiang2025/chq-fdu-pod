@@ -279,14 +279,16 @@
 
   /* ---------- scroll hint on narrow screens ---------- */
   if (window.innerWidth <= 600) {
-    document.querySelectorAll(".viz-body").forEach(el => {
+    const addHint = (el, cls, text) => {
       if (el.scrollWidth > el.clientWidth + 4) {
         const h = document.createElement("div");
-        h.className = "scroll-hint";
-        h.textContent = "↔ 左右滑动查看完整图表";
-        el.parentNode.insertBefore(h, el);
+        h.className = cls;
+        h.textContent = text;
+        el.parentNode.insertBefore(h, el.nextSibling);
       }
-    });
+    };
+    document.querySelectorAll(".viz-body").forEach(el => addHint(el, "scroll-hint", "↔ 左右滑动查看完整图表"));
+    document.querySelectorAll(".table-wrap").forEach(el => addHint(el, "table-hint", "↔ 左右滑动查看完整表格"));
   }
 
   /* ---------- mobile nav drawer ---------- */

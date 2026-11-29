@@ -568,3 +568,11 @@ body{-webkit-tap-highlight-color:transparent}
   img,pre,code{max-width:100%}
   .code pre{white-space:pre;overflow-x:auto}
 }
+
+/* ---------- v1.7 · mobile tables ---------- */
+.table-hint{display:none}
+@media (max-width:600px){
+  th,td{padding:10px 12px;font-size:.83rem}
+  .tf td:first-child,.tf th:first-child{width:48px;min-width:48px;text-align:center;padding-left:8px;padding-right:8px}
+  .table-hint{display:block;font:600 .66rem/1 var(--mono);color:#6fd3f0;letter-spacing:.1em;margin:10px 0 0}
+}
