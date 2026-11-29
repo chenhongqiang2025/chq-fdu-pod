@@ -261,9 +261,19 @@
       camera.lookAt(0, 0, 0);
 
       renderer.render(scene, camera);
-      requestAnimationFrame(tick);
+      rafId = requestAnimationFrame(tick);
     }
+    let rafId = null, heroVisible = true;
     tick();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(es => {
+        es.forEach(e => {
+          heroVisible = e.isIntersecting;
+          if (!heroVisible) { if (rafId) cancelAnimationFrame(rafId); rafId = null; }
+          else if (!rafId) tick();
+        });
+      }, { threshold: 0 }).observe(document.getElementById("hero"));
+    }
 
     function resize() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
