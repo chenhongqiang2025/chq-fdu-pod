@@ -520,7 +520,9 @@ section[id]{scroll-margin-top:72px}
   .layer .len{position:static;grid-column:1/2;transform:none;margin:12px 0 0;font-size:.58rem;
     letter-spacing:.15em;white-space:normal;color:rgba(120,146,190,.52);align-self:center}
   .layer .steps{position:static;grid-column:2/3;margin-top:12px;align-self:center;justify-self:end}
-  .prose table{display:block;overflow-x:auto;white-space:nowrap;border-radius:10px}
+  .table-wrap{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .table-wrap table{min-width:560px;width:max-content;max-width:none}
+  .prose table{border-radius:10px;white-space:nowrap}
   .prose table tbody td:first-child{position:sticky;left:0;background:#0b1220;z-index:1}
   .viz-body{overflow-x:auto}
   #vizAlt{width:840px}
@@ -537,3 +539,32 @@ section[id]{scroll-margin-top:72px}
   font-family:var(--mono);font-size:.72rem;line-height:1.9;color:#8fa6c8;display:flex;flex-wrap:wrap;gap:6px 22px}
 .legend b{color:#22e1ff;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;margin-right:6px}
 .legend span{white-space:normal}
+
+/* ---------- v1.5 · iOS / Safari hardening ---------- */
+br.m{display:none}
+@media (max-width:600px){ br.m{display:block} }
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.topbar{-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.viz,.prose table{-webkit-backdrop-filter:blur(12px)}
+.hero{min-height:100svh}
+@supports not (height:100svh){ .hero{min-height:100vh} }
+.viz-body,.prose table{-webkit-overflow-scrolling:touch}
+@media (max-width:600px){
+  h1,.display{font-size:clamp(26px,7.6vw,34px);line-height:1.16}
+  .chapter-title{font-size:clamp(21px,6.2vw,29px);line-height:1.22}
+  .display .sub{font-size:.36em;line-height:1.9}
+  .lede{font-size:.85rem;line-height:1.85;color:#a6b8d2}
+  .hero{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+  .topbar{padding-top:env(safe-area-inset-top)}
+  .scroll-margin,.chapter,.section{scroll-margin-top:calc(64px + env(safe-area-inset-top) + 8px)}
+}
+
+/* ---------- v1.6 · kill mobile horizontal overflow ---------- */
+@media (max-width:600px){
+  html,body{overflow-x:hidden;max-width:100%}
+  .wrap{max-width:100%}
+  .matrix,.split,.hero-stats{max-width:100%}
+  img,pre,code{max-width:100%}
+  .code pre{white-space:pre;overflow-x:auto}
+}

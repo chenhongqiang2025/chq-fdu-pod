@@ -427,7 +427,7 @@ def hero():
     <div class="hero-meta" data-rv data-rv-d="3">%(metas)s</div>
     <div class="scrollhint" data-rv data-rv-d="3"><span class="bar"></span>SCROLL TO AUDIT</div>
   </div>
-</header>''' % dict(title=esc(title), lede="", metas=metas)
+</header>''' % dict(title=esc(title).replace("审计与治理", '<br class="m"/>审计与治理'), lede="", metas=metas)
 
 
 # ------------------------------------------------------------ epilogue
@@ -466,7 +466,7 @@ def page():
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>%(brand)s · %(tagline)s</title>
 <meta name="description" content="企业 AI 价值审计与治理：从一段真实售前对话，到五层重构、启动包 v0.1、三个反面案例、三份 Case、九个资产包，以及 IBM 三大能力的三层平替调研。"/>
 <meta name="author" content="CHQ"/>
